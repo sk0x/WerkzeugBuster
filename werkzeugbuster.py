@@ -8,7 +8,7 @@ of possible PINs / cookies and can directly tests them against a live console en
 Author: Steven Kurka (sk0x)
 Repository: https://github.com/sk0x/WerkzeugBuster
 License: MIT
-Date: 21 Nov 2025
+Date: 25 Nov 2025
 """
 
 import argparse
@@ -18,6 +18,29 @@ import time
 import csv
 import sys
 import requests
+
+VERSION = "0.1"
+
+def header() -> str:
+    print(f"""
+██╗    ██╗███████╗██████╗ ██╗  ██╗███████╗███████╗██╗   ██╗ ██████╗ 
+██║    ██║██╔════╝██╔══██╗██║ ██╔╝╚══███╔╝██╔════╝██║   ██║██╔════╝ 
+██║ █╗ ██║█████╗  ██████╔╝█████╔╝   ███╔╝ █████╗  ██║   ██║██║  ███╗
+██║███╗██║██╔══╝  ██╔══██╗██╔═██╗  ███╔╝  ██╔══╝  ██║   ██║██║   ██║
+╚███╔███╔╝███████╗██║  ██║██║  ██╗███████╗███████╗╚██████╔╝╚██████╔╝
+ ╚══╝╚══╝ ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚══════╝ ╚═════╝  ╚═════╝ 
+                                                                    
+        ██████╗ ██╗   ██╗███████╗████████╗███████╗██████╗           
+        ██╔══██╗██║   ██║██╔════╝╚══██╔══╝██╔════╝██╔══██╗          
+        ██████╔╝██║   ██║███████╗   ██║   █████╗  ██████╔╝          
+        ██╔══██╗██║   ██║╚════██║   ██║   ██╔══╝  ██╔══██╗          
+        ██████╔╝╚██████╔╝███████║   ██║   ███████╗██║  ██║          
+        ╚═════╝  ╚═════╝ ╚══════╝   ╚═╝   ╚══════╝╚═╝  ╚═╝          
+
+v{VERSION}
+{"_"*68}
+
+    """)
 
 def hash_pin(pin: str) -> str:
     return hashlib.sha1(f"{pin} added salt".encode("utf-8", "replace")).hexdigest()[:12]
@@ -104,6 +127,8 @@ def parse_headers(header_list):
     return headers
 
 def main():
+    header()
+
     parser = argparse.ArgumentParser(description="WerkzeugBuster")
 
     parser.add_argument("--old", action="store_true", help="Use outdated MD5 and salt")
